@@ -450,16 +450,49 @@
           mapQuery: '頭城魏家食府'
         },
         {
-          icon: '🦈',
+          icon: '🎯',
           time: '13:45 – 15:00',
-          title: '金車生技水產養殖研發中心',
-          tag: '全室內・看鯊魚',
+          title: '下午親子點（5 選 1，到時候一起挑！）',
+          tag: '晴雨彈性・距民宿 5–18 分',
           indoor: true,
-          desc: '距民宿約 10 分鐘！走在透明觀魚台看鯊魚、魟魚從腳底下游過，還能體驗餵鯊魚、看小丑魚，館內有兒童積木區和現煮白蝦。全票 $200、100cm 以下 $100。',
-          rainNote: '全室內吹暖氣完全不怕雨，推車好推又好逛！',
-          address: '宜蘭縣礁溪鄉淇武蘭路162-13號',
-          phone: '03-988-9400',
-          mapQuery: '金車生技水產養殖研發中心'
+          desc: '把頭城／礁溪順路的 5 個選項都放這裡囉，當天依天氣與大家的體力直接挑 1 個去！',
+          rainNote: '雨天首推「潭酵天地」或「金車生技水產」（全室內最好逛）！',
+          subOptions: [
+            {
+              label: '🦈 金車生技水產養殖研發中心',
+              badge: '全室內・看鯊魚',
+              info: '距民宿 10 分｜全票 $200、100cm 以下 $100｜透明平台看鯊魚＆魟魚、餵鯊魚、兒童積木區與現煮白蝦。',
+              phone: '03-988-9400',
+              map: '金車生技水產養殖研發中心'
+            },
+            {
+              label: '🛝 潭酵天地觀光工廠',
+              badge: '免門票・室內滑梯',
+              info: '距民宿 15–18 分｜免門票｜08:30–17:30｜旋轉溜滑梯（三層樓需消費且限 130cm↑，另有兩層樓區）、果醋試飲。',
+              phone: '0800-889-096',
+              map: '潭酵天地觀光工廠'
+            },
+            {
+              label: '🦆 甲鳥園（清水模鴨舍）',
+              badge: '可折抵・抱小鴨',
+              info: '距民宿 12 分｜門票 $100 全額折抵（100cm 以下免費）｜09:00–18:00｜抱小鴨、餵鴨餵魚、吃鴨蛋蛋糕。',
+              phone: '03-928-8152',
+              map: '甲鳥園'
+            },
+            {
+              label: '🌺 金車礁溪蘭花園（動植物生態館）',
+              badge: '室內溫室・嚕貓賞花',
+              info: '距民宿 10 分｜全票 $200、3–11 歲 $150｜08:00–17:00｜大片蝴蝶蘭與雨林植物、貓咪體驗區（與 Day 2 動物點略重疊）。',
+              phone: '03-988-7820',
+              map: '金車礁溪蘭花園附設動植物生態館'
+            },
+            {
+              label: '☕ 星巴克頭城遊艇門市 ＋ 老街／看海',
+              badge: '最悠閒・省車程',
+              info: '就在蘭博旁，距民宿僅 5–7 分｜純白遊艇造型打卡喝咖啡，天氣好可去外澳踩沙放空。',
+              map: '星巴克 宜蘭頭城門市'
+            }
+          ]
         },
         {
           icon: '🛒',
@@ -887,6 +920,24 @@
           ? `<div class="t-xs text-[#728593] mt-2">🏠 ${item.address}</div>`
           : '';
 
+        const subOptionsHtml = item.subOptions ? `
+          <div class="mt-3 space-y-2.5">
+            ${item.subOptions.map(opt => `
+              <div class="p-3.5 rounded-2xl bg-[#faf7f2] border border-[#e8e1d5] space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="t-sm font-extrabold text-[#1e3240]">${opt.label}</div>
+                  <span class="t-xs font-bold px-2.5 py-0.5 rounded-full bg-white border border-[#e5ddd0] text-[#4e6372]">${opt.badge}</span>
+                </div>
+                <p class="t-xs text-[#4e6372] leading-relaxed">${opt.info}</p>
+                <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                  <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(opt.map)}" target="_blank" rel="noopener" style="background:${th.color};" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-white t-xs font-bold hover:opacity-90 transition">📍 導航</a>
+                  ${opt.phone ? `<a href="tel:${opt.phone.replace(/[^0-9]/g, '')}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white border border-[#e5ddd0] text-[#1e3240] t-xs font-bold hover:bg-[#f3efe8] transition">📞 ${opt.phone}</a>` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        ` : '';
+
         return `
           <div class="relative">
             <div style="border-color:${th.color}; background:#ffffff;" class="absolute -left-11 sm:-left-12 top-4 w-9 h-9 rounded-full border-2 flex items-center justify-center text-lg shadow-sm z-10">
@@ -904,6 +955,7 @@
 
               <h3 class="t-lg font-extrabold text-[#1e3240] pt-0.5">${item.title}</h3>
               <p class="t-base text-[#4e6372] leading-relaxed">${item.desc.replace(/\n/g, "<br/>")}</p>
+              ${subOptionsHtml}
               ${rainHighlight}
               ${addrLine}
               ${(mapBtn || phoneBtn) ? `<div class="flex flex-wrap items-center gap-2.5 pt-2">${mapBtn}${phoneBtn}</div>` : ''}
