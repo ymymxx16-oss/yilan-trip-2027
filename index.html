@@ -539,12 +539,23 @@
           mapQuery: '一米特米食點心觀光工廠'
         },
         {
+          icon: '🥤',
+          time: '16:00 – 16:30',
+          title: '北門綠豆沙牛乳大王（羅東店）',
+          tag: '順路必喝・賣完提早收',
+          indoor: true,
+          desc: '超人氣排隊老店！去羅東夜市前先順路繞過來買（週六 11:00–17:00，建議 16:15 前到避免售完）。必點：綠豆沙牛乳、芋頭沙牛乳、西米露芋頭沙牛乳、木瓜牛奶。建議派 1–2 位大人先排隊，其餘人在車上等！',
+          address: '宜蘭縣羅東鎮中正北路179號',
+          phone: '03-957-1722',
+          mapQuery: '北門綠豆沙牛乳大王 羅東店'
+        },
+        {
           icon: '🍢',
           time: '16:45 – 18:30',
-          title: '羅東夜市（早鳥開吃！）',
+          title: '羅東夜市（早鳥開吃＋必吃清單！）',
           tag: '17:00 前進場最順',
           indoor: false,
-          desc: '停「公正國小地下停車場」或「羅東立體停車場」。約在夜市中間的「羅東中山公園」當基地，分頭買糕渣卜肉、三星蔥肉串、包心粉圓、義豐蔥油派、當歸羊肉湯。',
+          desc: '停「公正國小地下停車場」或「羅東立體停車場」，約在夜市中間「羅東中山公園」當基地分頭買！\n\n🥢 必吃鹹食：阿灶伯／羊舖子當歸羊肉湯、小春糕渣卜肉、玉本舖三星蔥餅、義豐蔥油派（民生路）、龘烤肉風味／炭烤三星蔥肉串、堂薯薯臭薯條、龍鳳腿。\n🍧 必吃甜點：魏姐包心粉圓、花生捲冰淇淋（可不加香菜）、大王冰鋪、紅豆餅／地瓜球。',
           rainNote: '雨天推車極難走，務必用背巾＋派兩位大人集中外帶回民宿客廳吃！',
           address: '宜蘭縣羅東鎮公正路199號（公正國小停車場）',
           mapQuery: '公正國小地下停車場 羅東'
@@ -892,7 +903,7 @@
               </div>
 
               <h3 class="t-lg font-extrabold text-[#1e3240] pt-0.5">${item.title}</h3>
-              <p class="t-base text-[#4e6372] leading-relaxed">${item.desc}</p>
+              <p class="t-base text-[#4e6372] leading-relaxed">${item.desc.replace(/\n/g, "<br/>")}</p>
               ${rainHighlight}
               ${addrLine}
               ${(mapBtn || phoneBtn) ? `<div class="flex flex-wrap items-center gap-2.5 pt-2">${mapBtn}${phoneBtn}</div>` : ''}
